@@ -17,12 +17,16 @@ import {
   vectorSearch,
   type VectorSearchResult,
   onEmbeddingModelLoaded,
+  onEmbeddingSearchUnavailable,
   initializeEmbeddingSearch,
 } from "./EmbeddingSearch.ts";
 import { SettingsContext } from "../SettingsContext.ts";
 
 const galleryListPath = `gallery/list.json`;
 const pagefindUrl = `gallery/pagefind/pagefind.js`;
+
+// Hide preamble @ts-check/@ts-nocheck annotations in gallery/*/main.js.
+const TS_ANNOTATION_REGEX = /^\/\/ @ts-(no)?check\s+/;
 
 export type GalleryItem = {
   url: string;
@@ -78,11 +82,15 @@ export function useGalleryItemStore({ withoutSearch = false } = {}) {
   >(null);
   const [isSearchPending, startSearch] = useTransition();
   const [embeddingModelLoaded, setEmbeddingModelLoaded] = useState(false);
+  const [embeddingsAvailable, setEmbeddingsAvailable] = useState(true);
   const searchAbortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     onEmbeddingModelLoaded(() => {
       setEmbeddingModelLoaded(true);
+    });
+    onEmbeddingSearchUnavailable(() => {
+      setEmbeddingsAvailable(false);
     });
   }, []);
 
@@ -263,7 +271,8 @@ export function useGalleryItemStore({ withoutSearch = false } = {}) {
         const getJsCode = async () => {
           const url = new URL("main.js", galleryBaseUrl);
           const req = await fetch(url.href);
-          return await req.text();
+          const code = await req.text();
+          return code.replace(TS_ANNOTATION_REGEX, "");
         };
 
         const getHtmlCode = async () => {
@@ -341,6 +350,7 @@ export function useGalleryItemStore({ withoutSearch = false } = {}) {
     setSearchTerm: setSearchTermWrapper,
     setSearchFilter,
     searchResults: memoizedSearchResults,
+    embeddingsAvailable,
 
     useLoadFromUrl,
   };

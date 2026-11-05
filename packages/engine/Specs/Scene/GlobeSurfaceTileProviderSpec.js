@@ -1,17 +1,19 @@
 import {
   Cartesian3,
   Cartesian4,
-  CesiumTerrainProvider,
   Color,
-  Credit,
-  CreditDisplay,
-  defined,
   Ellipsoid,
-  EllipsoidTerrainProvider,
   GeographicProjection,
   HeadingPitchRoll,
   Rectangle,
   WebMercatorProjection,
+  defined,
+} from "@cesium/core";
+import {
+  CesiumTerrainProvider,
+  Credit,
+  CreditDisplay,
+  EllipsoidTerrainProvider,
   ContextLimits,
   RenderState,
   BlendingState,
@@ -32,7 +34,6 @@ import {
   SplitDirection,
   WebMapServiceImageryProvider,
 } from "../../index.js";
-
 import createScene from "../../../../Specs/createScene.js";
 import pollToPromise from "../../../../Specs/pollToPromise.js";
 
@@ -1401,16 +1402,17 @@ describe(
         expect(tile.isClipped).toBe(false);
       });
 
-      it("destroys attached ClippingPolygonCollections that have been detached", function () {
+      it("detaches ClippingPolygonCollections without destroying them", function () {
         const globe = scene.globe;
         const collection = new ClippingPolygonCollection({
           polygons: [polygon],
         });
         globe.clippingPolygons = collection;
-        expect(collection.isDestroyed()).toBe(false);
+        expect(collection.length).toBe(1);
 
+        // Detaching drops the reference without destroying the collection.
         globe.clippingPolygons = undefined;
-        expect(collection.isDestroyed()).toBe(true);
+        expect(collection.length).toBe(1);
       });
 
       it("throws a DeveloperError when given a ClippingPolygonCollection attached to a Model", async function () {

@@ -1,10 +1,12 @@
+// @ts-nocheck
+
 import * as Cesium from "cesium";
 import Sandcastle from "Sandcastle";
 
 // Generate a share key for access to an iTwin without OAuth
 // https://developer.bentley.com/apis/access-control-v2/operations/create-itwin-share/
 Cesium.ITwinPlatform.defaultShareKey =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpVHdpbklkIjoiMDRiYTcyNWYtZjNjMC00ZjMwLTgwMTQtYTQ0ODhjYmQ2MTJkIiwiaWQiOiJmMjNiYjQwMi1iNzVhLTRlOWMtYWYzOS05YzUwYTdhODc3ZGQiLCJleHAiOjE3ODU1NjYwMTh9.y2ralQ2KNWd_bEQQgj_7LdFUFv2nrzPHVUvvjcwQcWw";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpVHdpbklkIjoiMDRiYTcyNWYtZjNjMC00ZjMwLTgwMTQtYTQ0ODhjYmQ2MTJkIiwiaWQiOiJkNzBiNWJmZi05ZTk0LTQzMzctYTZhZi05MjA1MWUwNDRhMGYiLCJleHAiOjE3OTg3ODAzMjR9.UhAMzHh1zlE6fjAPXISizai4L8FKjM2PcVMaExuWUvQ";
 
 // For alternative forms of authentication you can use, visit https://developer.bentley.com/apis/overview/authorization/. Then set your access token like this:
 // Cesium.ITwinPlatform.defaultAccessToken = 'your token'
